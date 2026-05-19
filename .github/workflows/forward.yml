@@ -25,22 +25,17 @@ jobs:
       - name: Install deps
         run: pip install -r requirements.txt
 
-      - name: Restore Telethon session
-        env:
-          SESSION_B64: ${{ secrets.SESSION_B64 }}
-        run: echo "$SESSION_B64" | base64 -d > papers_session.session
-
       - name: Run forwarder
         env:
-          API_ID:     ${{ secrets.API_ID }}
-          API_HASH:   ${{ secrets.API_HASH }}
-          RECIPIENTS: ${{ secrets.RECIPIENTS }}
-          SOURCE_ID:  ${{ secrets.SOURCE_ID }}
+          API_ID:         ${{ secrets.API_ID }}
+          API_HASH:       ${{ secrets.API_HASH }}
+          RECIPIENTS:     ${{ secrets.RECIPIENTS }}
+          SOURCE_ID:      ${{ secrets.SOURCE_ID }}
+          SESSION_STRING: ${{ secrets.SESSION_STRING }}
         run: python forward_papers.py
 
       - name: Commit updated state
         run: |
-          rm -f papers_session.session papers_session.session-journal
           if [[ -n "$(git status --porcelain papers_last_id.json)" ]]; then
             git config user.name  "papers-bot"
             git config user.email "papers-bot@users.noreply.github.com"

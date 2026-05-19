@@ -3,6 +3,7 @@ import json
 import os
 
 from telethon import TelegramClient
+from telethon.sessions import StringSession
 
 try:
     from dotenv import load_dotenv
@@ -14,10 +15,11 @@ API_ID   = int(os.environ["API_ID"])
 API_HASH = os.environ["API_HASH"]
 SOURCE   = int(os.environ["SOURCE_ID"])
 RECIPIENTS = [r.strip() for r in os.environ["RECIPIENTS"].split(",") if r.strip()]
+SESSION_STRING = os.environ.get("SESSION_STRING", "")
 
 HERE  = os.path.dirname(os.path.abspath(__file__))
 STATE = os.path.join(HERE, "papers_last_id.json")
-SESS  = os.path.join(HERE, "papers_session")
+SESS  = StringSession(SESSION_STRING) if SESSION_STRING else os.path.join(HERE, "papers_session")
 DELAY = 2
 
 
