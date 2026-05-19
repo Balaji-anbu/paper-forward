@@ -1,0 +1,8 @@
+papers_session.session
+papers_session.session-journal
+gen_session.py
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
